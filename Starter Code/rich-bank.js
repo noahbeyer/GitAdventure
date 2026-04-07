@@ -20,11 +20,13 @@ function doesIdExist(newAccountId)
   const doesIdExist = accounts.find(account => account.id === newAccountId);
   if(doesIdExist == undefined)
   {
-    return false
+		console.log("ID selected is available");
+    return false;
   }
   else
   {
-    return true
+		console.log("ID selected is already in use");
+    return true;
   }
 };
 
@@ -33,7 +35,7 @@ function createAccount (newAccountId, newAccountOwner)
 {
 	try
 	{
-		if(newAccountId<1 && doesIdExist == false)
+		if(0 < newAccountId && doesIdExist(newAccountId) == false)
 		{
 			accounts.push(
 				{
@@ -42,11 +44,16 @@ function createAccount (newAccountId, newAccountOwner)
 					balance: "0"
 				}
 			);
+			console.log("Account creation successful")
+		}
+		else
+		{
+			throw Error("Account creation unsuccessful");
 		}
 	}
 	catch
 	{
-
+		console.log("Account could not be created")
 	}
 };
 
@@ -96,6 +103,8 @@ function transferMoney (fromAccountId, toAccountId, amount)
 
 	toAccount.balance += amount;
 };
+
+createAccount(3, "Berry");
 
 /*
 Hints:
