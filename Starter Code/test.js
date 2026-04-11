@@ -1,8 +1,3 @@
-const accounts = [
-	{id: 1, owner: "Alice", balance: 500},
-	{id: 2, owner: "Bob", balance: 300}
-];
+let x = ""
 
-
-
-console.log(doesIdExist(2));
+console.log(x.length);

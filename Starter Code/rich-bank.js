@@ -35,7 +35,7 @@ function createAccount (newAccountId, newAccountOwner)
 {
 	try
 	{
-		if(0 < newAccountId && doesIdExist(newAccountId) == false)
+		if(0 < newAccountId && doesIdExist(newAccountId) == false && Number.isInteger(newAccountId))
 		{
 			accounts.push(
 				{
@@ -46,6 +46,11 @@ function createAccount (newAccountId, newAccountOwner)
 			);
 			console.log("Account creation successful")
 		}
+
+		if (newAccountOwner !== String || newAccountOwner.length < 3) 
+		{
+			throw Error("Account owner value not accepted, must have more than 3 letters and requires at least one number.");
+		}
 		else
 		{
 			throw Error("Account creation unsuccessful");
@@ -53,8 +58,9 @@ function createAccount (newAccountId, newAccountOwner)
 	}
 	catch
 	{
-		console.log("Account could not be created")
+		console.log("Account could not be created. ID must only contain positive integers.")
 	}
+
 };
 
 function depositMoney (accountId, amount)
@@ -104,7 +110,7 @@ function transferMoney (fromAccountId, toAccountId, amount)
 	toAccount.balance += amount;
 };
 
-createAccount(3, "Berry");
+//createAccount(3, "");
 
 /*
 Hints:
