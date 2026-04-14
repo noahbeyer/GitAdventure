@@ -49,16 +49,16 @@ function createAccount (newAccountId, newAccountOwner)
 
 		if (newAccountOwner !== String || newAccountOwner.length < 3) 
 		{
-			throw Error("Account owner value not accepted, must have more than 3 letters and requires at least one number.");
+			throw new Error("Account owner value not accepted, must have more than 3 letters and requires at least one number.");
 		}
 		else
 		{
-			throw Error("Account creation unsuccessful");
+			throw new Error("Account creation unsuccessful");
 		}
 	}
 	catch
 	{
-		console.log("Account could not be created. ID must only contain positive integers.")
+		console.error("Account could not be created. ID must only contain positive integers.");	
 	}
 
 };
@@ -72,14 +72,34 @@ function depositMoney (accountId, amount)
 		throw new Error("Account not found");
 	}
 
-	account.balance += amount;
+	if(amount < 0)
+	{
+		throw new Error("Deposit must be greater than 0")
+	}
+//Got idea from Stackoverflow.com
+	if(typeof amount === 'string' || amount instanceof String)
+	{
+		throw new Error("Cannot use quotations")
+	}
+	//Try function purpose
+	try
+	{
+		account.balance += amount;
+	}
+	catch(Error)
+	{
+		console.error("Error Occured during deposit");
+	}
 };
 
 function withdrawMoney (accountId, amount)
 {
 	const account = getAccountById(accountId);
 
-	if (!account)
+	//Try
+	try
+	{
+		if (!account)
 	{
 		throw new Error("Account not found.");
 	}
@@ -89,7 +109,23 @@ function withdrawMoney (accountId, amount)
 		throw new Error("Invalid value for withdrawal amount: The amount must be a finite number.");
 	}
 
+	if (amount<0) 
+	{
+		throw new Error("Amount to withdraw needs to be positive");
+	}
+
+	if (account.balance < 0) 
+	{
+		throw new Error("withdraw would put balance into the negatives");
+	}
+
 	account.balance -= amount;
+
+	}
+	catch(Error)
+	{
+		console.error("Error occured during withdrawl")
+	}
 };
 
 function transferMoney (fromAccountId, toAccountId, amount)
@@ -97,20 +133,36 @@ function transferMoney (fromAccountId, toAccountId, amount)
 	const fromAccount = getAccountById(fromAccountId);
 	const toAccount = getAccountById(toAccountId);
 
-	if (!fromAccount)
+	//Try
+	try
 	{
-		throw new Error("Source account not found.");
-	}
+		if (!fromAccount||!toAccount)
+		{
+			throw new Error("Source account not found.");
+		}
 
-	if (!Number.isFinite(amount) || amount < 0)
+		if (fromAccount.balance - amount < 0) 
+		{
+			throw new Error("Account withdrawn from cannot be negative");
+		}
+
+		if (!Number.isFinite(amount) || amount < 0)
+		{
+			throw new Error("Invalid value for transfer amount: The amount must be a positive finite number.");
+		}
+			fromAccount.balance -= amount;
+			toAccount.balance += amount;
+
+	}
+	catch
 	{
-		throw new Error("Invalid value for transfer amount: The amount must be a positive finite number.");
+		throw new Error("Error occured during transfer");
 	}
-
-	toAccount.balance += amount;
 };
 
-//createAccount(3, "");
+transferMoney(1,2,500);
+console.log(getAccountById(1));
+console.log(getAccountById(2));
 
 /*
 Hints:
